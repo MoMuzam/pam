@@ -1,5 +1,7 @@
 
 #Overview
+<img width="2634" height="1630" alt="image" src="https://github.com/user-attachments/assets/4fb51a75-3a10-48c5-a06e-dd4ef9439e9b" />
+
 PAM is a personal AI assistant with a HUD-style interface, built to explore what a fully local, always-available assistant could look like — inspired by JARVIS from Iron Man. It runs local LLMs via Ollama, speaks using macOS's native say command, and surfaces real system telemetry (CPU, RAM, battery) directly in the interface. Features HUD-style interface built in React, running in-browser (Safari) Local LLM inference via Ollama — no external API dependency Native voice output using macOS say (no browser TTS) Live system stats (CPU, RAM, battery) via the systeminformation package Express backend bridging the frontend to Ollama and system data
 
 Tech Stack Layer Technology Frontend React (HUD interface) Backend Node.js + Express (port 3001) Inference Ollama Voice macOS say command System Info systeminformation npm package
