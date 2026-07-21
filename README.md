@@ -1,70 +1,28 @@
-# Getting Started with Create React App
+#Overview
+PAM is a personal AI assistant with a HUD-style interface, built to explore what a fully local, always-available assistant could look like — inspired by JARVIS from Iron Man. It runs local LLMs via Ollama, speaks using macOS's native say command, and surfaces real system telemetry (CPU, RAM, battery) directly in the interface. Features 🖥️ HUD-style interface built in React, running in-browser (Safari) 🧠 Local LLM inference via Ollama — no external API dependency 🗣️ Native voice output using macOS say (no browser TTS) 📊 Live system stats (CPU, RAM, battery) via the systeminformation package 🔌 Express backend bridging the frontend to Ollama and system data
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+Tech Stack Layer Technology Frontend React (HUD interface) Backend Node.js + Express (port 3001) Inference Ollama Voice macOS say command System Info systeminformation npm package
 
-## Available Scripts
+Local models used: pam:latest, llama3.1:latest, dolphin-mistral:latest, qwen2.5-coder:7b, llama3.2:latest
 
-In the project directory, you can run:
+Prerequisites macOS (uses the native say command for voice) Ollama installed, with the models above pulled Node.js Setup bash
 
-### `npm start`
+#Clone the repo
+git clone https://github.com/MoMuzam/pam.git cd pam
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+#Install dependencies
+npm install
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+pull required Ollama models (if not already installed)
+ollama pull llama3.1 ollama pull dolphin-mistral ollama pull qwen2.5-coder:7b ollama pull llama3.2
 
-### `npm test`
+#Start PAM
+./StartPAM.command
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+Then open Safari and go to http://localhost:3000.
 
-### `npm run build`
+Roadmap Add ML-based intent classification for smarter command routing Explore local embeddings search over personal notes/files (RAG)
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+#Why PAM?
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
-
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
-
-### `npm run eject`
-
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
-
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
-
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
-
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+Built as a hands-on project to learn full-stack development and applied AI/ML — going from "chatting with an AI" to actually building and shipping one.
